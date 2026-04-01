@@ -69,6 +69,8 @@ export default {
 		try {
 			await client.connect();
 
+			// Cambiado a 90 minutos para compensar que el cron corre cada 50 minutos 
+			// Así garantizamos avisar con entre 40 y 90 minutos de antelación a cada cita
 			const fetchQuery = `
 				SELECT 
 					a.id,
@@ -80,7 +82,7 @@ export default {
 				WHERE a.status = 'confirmed'
 				  AND a.reminder_sent IS NOT TRUE
 				  AND u.role_id = 3
-				  AND a.scheduled_at BETWEEN NOW() AND (NOW() + INTERVAL '40 minutes');
+				  AND a.scheduled_at BETWEEN NOW() AND (NOW() + INTERVAL '90 minutes');
 			`;
 
 			const res = await client.query(fetchQuery);
